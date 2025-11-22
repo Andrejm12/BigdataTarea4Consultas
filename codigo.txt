@@ -1,0 +1,52 @@
+el documento fue insertado correctamente en la colección Andres_Meza.
+
+{
+  acknowledged: true,
+  insertedId: ObjectId("...")
+}
+
+ver el documento insertado:
+
+db.Andres_Meza.find({ "Tipo Producto": "Lámparas" });
+
+Esto nos mostrará algo del documento insertado como:
+
+{
+  "_id": ObjectId("..."),
+  "Periodo": "Q2 2025",
+  "Tipo Producto": "Lámparas",
+  "Región": "COL - América/Colombia",
+  "Ingresos": "$ 1.000,00",
+  "Gastos": "$ 500,00"
+}
+
+  ver todos los documentos,
+
+db.Andres_Meza.find({});
+
+Actualizar Un Documento
+db.Andres_Meza.updateOne(
+  { "Tipo Producto": "Lámparas" },
+  { $set: { "Gastos": "$ 600,00" } }
+
+
+Eliminar Un Documento
+
+db.Andres_Meza.deleteOne({ "Tipo Producto": "Lámparas" });
+
+Consultas Con Filtros Y Operadores
+Buscará ingresos de mayores a $1.000
+db.Andres_Meza.find({ IngresosNum: { $gt: 1000 } });
+
+Verificar ingresos y gastos y utilidad por tipo de producto 
+db.Andres_Meza.aggregate([
+  {
+    $group: {
+      _id: "$Tipo Producto",
+      Ingresos: { $sum: "$IngresosNum" },
+      Gastos: { $sum: "$GastosNum" },
+      Utilidad: { $sum: { $subtract: ["$IngresosNum", "$GastosNum"] } }
+    }
+  }
+]);
+
